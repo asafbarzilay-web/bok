@@ -28,7 +28,10 @@ document.getElementById('go').onclick=async()=>{
   let an;
   try{const s=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
     const ac=new (window.AudioContext||window.webkitAudioContext)();await ac.resume();an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(s).connect(an)}
-  catch(e){t.textContent='אין גישה למיקרופון 😕';return}
+  catch(e){
+    const iph=/iPhone|iPad/.test(navigator.userAgent);
+    t.innerHTML=(e&&(e.name==='NotAllowedError'||e.name==='SecurityError')?'המיקרופון חסום 😕<br><small>'+(iph?'בשורת הכתובת לחצו על <b>aA</b> ← הגדרות אתר ← מיקרופון ← אפשר. אחר כך רעננו את הדף.':'אשרו גישה למיקרופון בדפדפן ורעננו את הדף.')+'</small>':'אין גישה למיקרופון 😕<br><small>'+((e&&e.name)||'')+' · נסו לרענן את הדף</small>');
+    document.getElementById('go').hidden=false;document.getElementById('go').textContent='נסו שוב';return}
   document.getElementById('go').hidden=true;t.textContent='⁦רגע…⁩';const buf=new Float32Array(an.fftSize);last=performance.now();
   (function loop(now){an.getFloatTimeDomainData(buf);let s=0;for(const v of buf)s+=v*v;const rms=Math.sqrt(s/buf.length);
     const db=20*Math.log10(rms+1e-6);
