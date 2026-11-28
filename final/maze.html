@@ -8,6 +8,7 @@
 </head><body>
 <h1>🟡 המבוך</h1>
 <p id="msg">הכניסו את הכדור לחור הירוק. היזהרו מהבורות האדומים!</p>
+<p class="small" id="perm">אם הטלפון מבקש אישור לגשת לתנועה וכיוון, צריך לאשר.</p>
 <button class="btn" id="go">התחילו</button>
 <canvas id="c" width="304" height="418" hidden></canvas>
 <div class="code" id="code">הצלחתם! מילת הקוד:<b>פינגווין</b></div>
@@ -57,6 +58,6 @@ function onOri(e){if(e.gamma==null)return;ax=Math.max(-1,Math.min(1,e.gamma/30))
 document.getElementById('go').onclick=async()=>{
   try{if(window.DeviceOrientationEvent&&DeviceOrientationEvent.requestPermission)await DeviceOrientationEvent.requestPermission()}catch(e){}
   addEventListener('deviceorientation',onOri);
-  document.getElementById('go').hidden=true;cv.hidden=false;run=true;draw();step()};
+  document.getElementById('go').hidden=true;document.getElementById('perm').hidden=true;cv.hidden=false;run=true;draw();step()};
 </script>
 </body></html>
