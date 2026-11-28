@@ -21,7 +21,7 @@
 <div class="code" id="code">הצלחתם! מילת הקוד:<b>אבטיח</b></div>
 <script>
 const lvl=document.getElementById('lvl'),t=document.getElementById('t'),band=document.querySelector('.band');
-const STAGES=[.42,.14,.70,.26,.78],H=.2,NEED=3;let floor=-60;const cal={v:[],n:0,N:110};let st=0,held=0,out=0,last=0,won=false,sm=0,pause=0;
+const STAGES=[.42,.14,.62,.26],H=.2,NEED=3;let floor=-60;const cal={v:[],n:0,N:110};let st=0,held=0,out=0,last=0,won=false,sm=0,pause=0;
 function stage(){band.style.bottom=(STAGES[st]*100)+'%';document.getElementById('steps').innerHTML=STAGES.map((_,i)=>'<i class="'+(i<st?'ok':i===st?'now':'')+'"></i>').join('')}
 stage();
 document.getElementById('go').onclick=async()=>{
