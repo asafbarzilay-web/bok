@@ -49,4 +49,7 @@ document.getElementById('next').onclick=()=>{if(!busy&&cur<WORD.length-1){cur++;
 document.getElementById('prev').onclick=()=>{if(!busy&&cur>0){cur--;render()}};
 render();
 </script>
+<script>/* scroll the code into view once it appears (iPhone bottom bar can hide it) */
+(function(){let d=0;new MutationObserver(()=>{const c=document.getElementById('code');if(!d&&c&&getComputedStyle(c).display!=='none'){d=1;setTimeout(()=>c.scrollIntoView({block:'center',behavior:'smooth'}),500)}}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['style','class']})})();
+</script>
 </body></html>

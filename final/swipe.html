@@ -66,4 +66,7 @@ function up(){if(!down)return;down=false;document.querySelectorAll('.k.on').forE
 kb.addEventListener('pointerup',up);kb.addEventListener('pointercancel',up);
 show();
 </script>
+<script>/* scroll the code into view once it appears (iPhone bottom bar can hide it) */
+(function(){let d=0;new MutationObserver(()=>{const c=document.getElementById('code');if(!d&&c&&getComputedStyle(c).display!=='none'){d=1;setTimeout(()=>c.scrollIntoView({block:'center',behavior:'smooth'}),500)}}).observe(document.body,{attributes:true,subtree:true,attributeFilter:['style','class']})})();
+</script>
 </body></html>
