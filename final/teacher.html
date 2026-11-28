@@ -26,6 +26,7 @@ tr.det td{background:#1E1B3A;text-align:right;font-size:14px;line-height:1.7}
 </head><body>
 <h1>📊 טלפונית – משימת סיום</h1>
 <div class="sub" id="sub">טוען…</div>
+<div class="small" style="margin-bottom:10px"><a style="color:#8FD6C8" href="key.html?key='+0+'" id="keylink">🔑 תשובות לכל השאלות</a></div>
 <div class="stats" id="stats"></div>
 <label class="small" style="display:block;margin:6px 0 10px"><input type="checkbox" id="all" onchange="load()"> הצג את כל התלמידים <span id="hid"></span></label>
 <table id="t"></table>
@@ -70,6 +71,7 @@ async function load(){
   const F=L.filter(p=>p.fb.length);document.getElementById('fbs').innerHTML=F.length?'<h3>משוב על הקורס ('+F.length+')</h3>'+F.map(p=>'<div class="stat" style="margin:6px 0"><b style="font-size:16px">'+esc(p.name)+'</b>'+p.fb.map(([q,a])=>'<div><span style="color:#8FD6C8">'+esc(q)+'</span> '+esc(a)+'</div>').join('')+'</div>').join(''):'';
 }
 function tog(s){open[s]=!open[s];load()}
+document.getElementById('keylink').href='key.html?key='+encodeURIComponent(KEY||'');
 load();setInterval(load,10000);
 </script>
 </body></html>

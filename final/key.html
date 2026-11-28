@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>טלפונית – תשובות למורה</title>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#1E1B3A;color:#F2F5F4;font-family:Heebo,Arial,sans-serif;padding:20px;max-width:900px;margin-inline:auto}
+h1{margin:0 0 4px;font-size:26px}.sub{opacity:.7;font-size:14px;margin-bottom:16px}
+table{width:100%;border-collapse:collapse;background:#2B2752;border-radius:14px;overflow:hidden}
+th,td{padding:10px 8px;text-align:right;border-bottom:1px solid #3a3566;font-size:16px;vertical-align:top}
+th{background:#24204a;color:#8FD6C8}
+td.n{width:36px;text-align:center;font-weight:700;color:#8FD6C8}
+td.a b{color:#FFD166;font-size:18px}
+.note{display:block;font-size:13px;opacity:.7;margin-top:3px}
+.warn{background:#6b5a1f;border-radius:10px;padding:10px 14px;margin-top:14px;font-size:14px}
+.err{background:#6a2b3a;padding:14px;border-radius:12px}
+a{color:#8FD6C8}
+</style></head><body>
+<div id="root"></div>
+<script>
+const KEY=new URLSearchParams(location.search).get('key');
+if(KEY!=='a96b1c18'){document.getElementById('root').innerHTML='<div class="err">חסר מפתח מורה בכתובת (?key=…)</div>'}
+else{
+const R=[
+["איך קוראים לפרח הזה?","<b>סחלב קוף</b> (Monkey orchid)","מתקבל גם: דרקולה (Dracula)"],
+["איך אומרים את זה בעברית? (שאלת התרגום)","<b>החתול שלי שונא / לא אוהב / לא סובל את ימי שני</b>","באנגלית: My cat hates / dislikes Mondays"],
+["איך קוראים לשיר? ובאיזו שנה?","<b>Young Folks</b> (יאנג פולקס) · <b>2006</b>","שני שדות: שם השיר + שנה"],
+["איפה השירותים? בפינית","<b>Missä on vessa?</b> (מיסה און וסה)","מתקבל גם: Missä on WC"],
+["מבוך","<b>פינגווין</b>",""],
+["המקלדת התקלקלה","<b>דולפין</b>",""],
+["קול יציב","<b>אבטיח</b>",""],
+["באיזו עיר נמצא הבניין הזה?","<b>קואלה</b>","מפתח התשובות מכיל את המילה קואלה, ולא שם עיר. כדאי לוודא ששאלה 8 מתאימה למפתח"],
+["תרגיל מורס","<b>מצלמה</b>",""],
+["מצפן","<b>קקטוס</b>",""],
+["תסדרו את מה שהתבלגן","<b>אלפא רמת גן</b>","צריך את שלוש המילים"],
+["החיוך (נעילת המסך)","<b>גבינה</b>","מחייך 3 שניות רצופות"],
+["ההודעה בחושך","<b>כוכבים</b>","מכסים את המצלמה האחורית כ-9 שניות"],
+["חם קר (GPS)","<b>לוויין</b>","בחוץ בנקודה. מתקבל גם: לויין, satellite"]];
+document.getElementById('root').innerHTML='<h1>🔑 תשובות – משימת סיום</h1><div class="sub">בשביל המורה בלבד. <a href="teacher.html?key='+KEY+'">חזרה ללוח המורה</a></div><table><tr><th>#</th><th>שאלה</th><th>תשובה</th></tr>'+R.map((r,i)=>'<tr><td class="n">'+(i+1)+'</td><td>'+r[0]+'</td><td class="a">'+r[1]+(r[2]?'<span class="note">'+r[2]+'</span>':'')+'</td></tr>').join('')+'</table>'}
+</script></body></html>
