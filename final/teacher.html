@@ -29,6 +29,7 @@ td.st{white-space:nowrap;font-size:12px;color:#c9d6d2}</style>
 <div class="small" style="margin-bottom:10px"><a style="color:#8FD6C8" href="key.html?key='+0+'" id="keylink">🔑 תשובות לכל השאלות</a></div>
 <div class="stats" id="stats"></div>
 <label class="small" style="display:block;margin:6px 0 10px"><input type="checkbox" id="all" onchange="load()"> הצג את כל התלמידים <span id="hid"></span></label>
+<div style="margin:0 0 10px;display:flex;gap:14px;align-items:center;flex-wrap:wrap"><button id="arch" onclick="archiveAll()" style="background:#FFD166;color:#1E1B3A;border:0;border-radius:10px;padding:8px 14px;font:700 15px Heebo,Arial;cursor:pointer">🗄️ העבר הכול לארכיב</button><label class="small"><input type="checkbox" id="showarch" onchange="load()"> הצג גם ארכיב <span id="archn"></span></label></div>
 <table id="t"></table>
 <div id="fbs" style="margin-top:20px"></div>
 <p class="small">לחיצה על שם פותחת את כל הניסיונות. ✅ נכון · ❌ טעה ועוד לא פתר · ⏭ דילג · 📝 לבדיקת המורה · המספר הקטן = מספר ניסיונות.</p>
@@ -38,6 +39,9 @@ const KEY=new URLSearchParams(location.search).get('key')||'';
 const SHOW_GPS=true,NQ=SHOW_GPS?14:13,open={};
 const fmt=s=>{s=Math.max(0,Math.round(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 const fst=t=>{const d=new Date(isNaN(+t)?t:+t);return isNaN(d)?'':d.toLocaleDateString('he-IL',{weekday:'short',day:'numeric',month:'numeric'})+' '+d.toLocaleTimeString('he-IL',{hour:'2-digit',minute:'2-digit'})};
+const AK='telefonit_archive_cutoff';const cutoff=()=>+localStorage.getItem(AK)||0;
+const ms=t=>{const d=new Date(isNaN(+t)?t:+t);return d.getTime()};
+function archiveAll(){if(!confirm('להעביר את כל התלמידים שמופיעים עכשיו לארכיב? הנתונים נשמרים בגיליון, והלוח יתנקה.'))return;localStorage.setItem(AK,String(Date.now()));load()}
 const esc=s=>String(s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
 async function load(){
   if(!ENDPOINT){document.getElementById('sub').innerHTML='<div class="err">עוד לא חובר גיליון.</div>';return}
@@ -53,7 +57,10 @@ async function load(){
     if(ev==='finish'){p.fin=r}
     if(ev==='feedback')p.fb.push([q,a]);
   }
-  const L=Object.values(P).map(p=>{p.score=Object.values(p.q).filter(c=>c.st==='ok').length;p.wrong=Object.values(p.q).reduce((s,c)=>s+Math.max(0,c.n-(c.st==='ok'||c.st==='wait'?1:0)),0);return p})
+  const co=cutoff(),showA=document.getElementById('showarch').checked;
+  const allP=Object.values(P);const archN=allP.filter(p=>ms(p.start)<=co).length;
+  document.getElementById('archn').textContent=archN?'('+archN+')':'';
+  const L=allP.filter(p=>showA||ms(p.start)>co).map(p=>{p.score=Object.values(p.q).filter(c=>c.st==='ok').length;p.wrong=Object.values(p.q).reduce((s,c)=>s+Math.max(0,c.n-(c.st==='ok'||c.st==='wait'?1:0)),0);return p})
     .sort((a,b)=>b.score-a.score||a.sec-b.sec);
   const hidden=L.filter(p=>p.sec<=60).length;
   document.getElementById('hid').textContent=hidden?'('+hidden+' מוסתרים, עבדו דקה או פחות)':'';
