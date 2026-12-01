@@ -41,8 +41,8 @@ $('start').onclick=async()=>{
     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:480},height:{ideal:480}},audio:false});
   }catch(e){st.textContent='אין גישה למצלמה. אשרו גישה בדפדפן ורעננו את הדף.';$('lock').textContent='🔒';$('start').hidden=false;return}
   const v=$('v');v.srcObject=stream;$('cam').style.display='block';$('lock').textContent='🔒';
-  try{await v.play()}catch(e){}
-  st.textContent='';loop()};
+  try{const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}
+  st.textContent='מחפש פנים…';loop()};
 async function loop(){
   if(done)return;
   const v=$('v');
