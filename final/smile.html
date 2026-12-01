@@ -36,6 +36,9 @@ $('start').onclick=async()=>{
     if(!window.faceapi)await load('lib/face-api.js');
     await faceapi.nets.tinyFaceDetector.loadFromUri('lib/models');
     await faceapi.nets.faceExpressionNet.loadFromUri('lib/models');
+    // warm-up: the first detection is slow, so run it on a blank canvas before the camera opens
+    const wc=document.createElement('canvas');wc.width=wc.height=224;wc.getContext('2d').fillRect(0,0,224,224);
+    await faceapi.detectSingleFace(wc,new faceapi.TinyFaceDetectorOptions({inputSize:224,scoreThreshold:0.4})).withFaceExpressions();
   }catch(e){st.textContent='הטעינה נכשלה. בדקו אינטרנט ורעננו את הדף.';$('lock').textContent='🔒';$('start').hidden=false;return}
   try{
     stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:480},height:{ideal:480}},audio:false});
